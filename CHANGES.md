@@ -1,5 +1,7 @@
 ## Unreleased
 
+- **[breaking]** Remove the `jsonkit.jsonschema` and `jsonkit-melange.jsonschema` libraries and their `Ppx_deriving_jsonschema_runtime`, `Ppx_deriving_jsonschema_runtime_classify` and `Ppx_deriving_jsonschema_runtime_primitives` modules, deprecated since 1.1.0.
+  To migrate, drop the library from your `dune` file and use `Jsonkit.Jsonschema`, `Jsonkit.Jsonschema.Classify` and `Jsonkit.Jsonschema.Primitives`; `json_schema` is now `Jsonkit.Jsonschema.make`.
 - **[breaking]** `[@@deriving jsonschema]` derives the schema of a type
   without parameters as a function, `unit -> Jsonkit_jsonschema.t`, instead
   of a value. The schema is built on each call and nothing runs at module
@@ -51,12 +53,12 @@
   object with an `$id` is left untouched. `make ~definitions:[]` no longer
   emits an empty `"$defs": {}`.
 - **[breaking]** A derived `foo_jsonschema` that embeds another type's schema
-  or a type argument now has the type `Jsonkit.Jsonschema.t`, the one the deriver
+  or a type argument now returns `Jsonkit.Jsonschema.t`, the type the deriver
   already declares in signatures, instead of an inferred polymorphic variant.
   Schemas that embed nothing (enums, literals) keep their inferred type. Code
   without a signature that passed such a schema, built only from enums, where
   a `Yojson.Safe.t` is expected now needs a coercion:
-  `(foo_jsonschema :> Yojson.Safe.t)`.
+  `(foo_jsonschema () :> Yojson.Safe.t)`.
 - Fix: a type parameter named after a type in scope no longer shadows that
   type's converter inside the generated code. `type 'string t = { a : 'string;
   b : string }` used to encode `b` with the converter passed for `'string`,
