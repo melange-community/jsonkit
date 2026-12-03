@@ -1,5 +1,7 @@
 ## Unreleased
 
+## jsonkit.2.0.0 (2026-12-03)
+
 - **[breaking]** Remove the `jsonkit.jsonschema` and `jsonkit-melange.jsonschema` libraries and their `Ppx_deriving_jsonschema_runtime`, `Ppx_deriving_jsonschema_runtime_classify` and `Ppx_deriving_jsonschema_runtime_primitives` modules, deprecated since 1.1.0.
   To migrate, drop the library from your `dune` file and use `Jsonkit.Jsonschema`, `Jsonkit.Jsonschema.Classify` and `Jsonkit.Jsonschema.Primitives`; `json_schema` is now `Jsonkit.Jsonschema.make`.
 - **[breaking]** `[@@deriving jsonschema]` derives the schema of a type
